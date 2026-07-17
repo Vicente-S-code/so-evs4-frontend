@@ -1,28 +1,36 @@
 import { useEffect, useState } from 'react'
 
-export default function EstadoServicio({ nombre, descripcion, endpoint, icono }) {
+export default function EstadoServicio({
+  nombre,
+  descripcion,
+  endpoint,
+  icono,
+  estadoManual = null,
+  mensaje = ''
+}) {
   const [estado, setEstado] = useState('cargando')
-  const [respuesta, setRespuesta] = useState('')
   const [tiempo, setTiempo] = useState(null)
 
   useEffect(() => {
+    if (estadoManual !== null) {
+      setEstado(estadoManual)
+      return
+    }
     const inicio = performance.now()
     fetch(endpoint)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.text()
       })
-      .then((data) => {
+      .then(() => {
         const fin = performance.now()
         setTiempo(Math.round(fin - inicio))
         setEstado('ok')
-        setRespuesta(data.substring(0, 100))
       })
-      .catch((err) => {
+      .catch(() => {
         setEstado('error')
-        setRespuesta(err.message)
       })
-  }, [endpoint])
+  }, [endpoint, estadoManual])
 
   const config = {
     cargando: {
@@ -74,12 +82,9 @@ export default function EstadoServicio({ nombre, descripcion, endpoint, icono })
         </div>
       )}
 
-      {respuesta && (
+      {mensaje && (
         <div className="small text-muted mt-2">
-          <strong>Respuesta:</strong>
-          <div className="text-truncate" title={respuesta}>
-            <em>{respuesta}</em>
-          </div>
+          <em>{mensaje}</em>
         </div>
       )}
     </div>
