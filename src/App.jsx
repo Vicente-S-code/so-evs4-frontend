@@ -1,0 +1,43 @@
+import Header from './components/Header'
+import EstadoServicio from './components/EstadoServicio'
+import Footer from './components/Footer'
+import './App.css'
+
+export default function App() {
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
+  return (
+    <>
+      <Header />
+      <main className="container my-4 flex-grow-1">
+        <div className="row g-4">
+          <div className="col-12 col-md-6 col-lg-4">
+            <EstadoServicio
+              nombre="Backend Flask"
+              descripcion="API REST en Python"
+              endpoint={API_URL}
+              icono="server"
+            />
+          </div>
+          <div className="col-12 col-md-6 col-lg-4">
+            <EstadoServicio
+              nombre="MongoDB"
+              descripcion="Base de datos NoSQL"
+              endpoint={`${API_URL}/mongo`}
+              icono="database"
+            />
+          </div>
+          <div className="col-12 col-md-6 col-lg-4">
+            <EstadoServicio
+              nombre="MySQL"
+              descripcion="Base de datos relacional"
+              endpoint={`${API_URL}/mysql`}
+              icono="hdd-stack"
+            />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}

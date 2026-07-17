@@ -1,0 +1,33 @@
+.panel-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.panel-card:hover {
+  transform: translateY(-4px);
+}
+
+.status-icon {
+  font-size: 2.5rem;
+}
+
+.status-ok { color: #198754; }
+.status-error { color: #dc3545; }
+.status-loading { color: #6c757d; }
+
+.hero-title {
+  color: white;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.footer-inacap {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  margin-top: auto;
+}
